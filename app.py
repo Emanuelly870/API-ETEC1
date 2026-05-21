@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
 
 livros = [
     {"id": 1, "titulo": "Dom Casmurro", "autor": "Machado de Assis", "ano": 1899},
@@ -84,6 +86,20 @@ def deletar_livro(id):
             return {"mensagem": "Livro removido com sucesso"}
 
     return {"erro": "Livro não encontrado"}, 404
+
+
+usuarios = [
+    {"nome": "Ana Silva", "email": "ana.silva@email.com", "telefone": "(11) 99999-1234"},
+    {"nome": "Carlos Souza", "email": "carlos.souza@email.com", "telefone": "(21) 98888-5678"},
+    {"nome": "Maria Oliveira", "email": "maria.oliveira@email.com", "telefone": "(31) 97777-9012"},
+    {"nome": "João Santos", "email": "joao.santos@email.com", "telefone": "(41) 96666-3456"},
+    {"nome": "Beatriz Lima", "email": "beatriz.lima@email.com", "telefone": "(51) 95555-7890"}
+]
+
+
+@app.route('/usuarios', methods=['GET'])
+def listar_usuarios():
+    return jsonify(usuarios)
 
 
 if __name__ == '__main__':
